@@ -85,6 +85,41 @@ function memberPanel(plan) {
   return panel;
 }
 
+function teamQuotaPanel(plan) {
+  const account = plan.teamUsage;
+  if (!account || !account.teams || !account.teams.length) return null;
+  const panel = el("div");
+  panel.append(el("h3", "责任组实际出件与合同上限"));
+  panel.append(table(
+    ["责任组", "实际出件", "合同上限", "余量", "判定"],
+    account.teams.map(team => [
+      el("strong", team.owner),
+      team.pieces,
+      team.limit === null || team.limit === undefined ? "未规定" : team.limit,
+      team.remaining === null || team.remaining === undefined
+        ? "—"
+        : String(team.remaining),
+      team.over ? badge("超限，禁止封包", "warn") : badge("在限内", "good"),
+    ]),
+    "",
+  ));
+  if (account.jointFiles.length) {
+    panel.append(details(
+      "多团队共同负责的文件（每组各扣完整一份）",
+      table(
+        ["包内路径", "完整字节", "责任组"],
+        account.jointFiles.map(row => [
+          code(row.path),
+          bytes(row.bytes),
+          row.owners.join("、"),
+        ]),
+        "",
+      ),
+    ));
+  }
+  return panel;
+}
+
 function verdict(plan, basket, actions) {
   const panel = section("发布预检");
   const label = plan.ready ? "可以合入" : "暂缓合入";
@@ -101,6 +136,8 @@ function verdict(plan, basket, actions) {
     metric("实际占用", bytes(plan.bytes)),
     metric("合同容量", bytes(plan.capacity)),
   ));
+  const quota = teamQuotaPanel(plan);
+  if (quota) panel.append(quota);
   if (plan.findings.length) panel.append(findings(plan.findings));
   const seal = button("合入发布包", actions.seal, "primary");
   seal.id = "seal";

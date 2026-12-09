@@ -6,6 +6,7 @@ import {renderReview} from "./review.js";
 import {renderSource} from "./source-detail.js";
 import {renderAudit} from "./archive-audit.js";
 import {renderFootprint} from "./footprint.js";
+import {renderOccupancy} from "./teams.js";
 import {renderReconciliation} from "./reconcile.js";
 import {
   renderComparison, renderHistory, renderReceipt, renderUsage,
@@ -53,6 +54,7 @@ function report(error) {
 function contractPanel() {
   const contract = state.library.releases.find(item => item.release === state.release);
   const target = document.querySelector("#contract");
+  const capEntries = Object.entries(contract.teamCapacity || contract.teamLimits || {});
   target.replaceChildren(
     el("strong", contract.title),
     el("p", contract.release, "mono"),
@@ -60,6 +62,10 @@ function contractPanel() {
     el("p", contract.owners.join(" / ")),
     el("p", "容量 " + contract.capacity + " B"),
   );
+  if (capEntries.length) {
+    target.append(el("p", "每组出件上限"));
+    target.append(el("p", capEntries.map(([owner, limit]) => owner + " ≤ " + limit + " 件").join("；")));
+  }
 }
 
 function buildInfo() {
@@ -237,6 +243,12 @@ const actions = {
     return showDetail(
       "#history-detail", "/api/footprint", {release: state.release, edition},
       data => renderFootprint(data, edition, actions),
+    );
+  },
+  occupancy(edition) {
+    return showDetail(
+      "#history-detail", "/api/occupancy", {release: state.release, edition},
+      data => renderOccupancy(data, edition, actions),
     );
   },
   reconcile(edition) {

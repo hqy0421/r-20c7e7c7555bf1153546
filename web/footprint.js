@@ -50,6 +50,10 @@ export function renderFootprint(value, edition, actions) {
     "此版次没有入口。",
   ));
   panel.append(el("h3", "共享输出明细"), sharing(value));
-  panel.append(button("返回来源凭证", () => actions.receipt(edition)));
+  panel.append(group(
+    "row",
+    button("查看团队占用账", () => actions.occupancy(edition), "primary"),
+    button("返回来源凭证", () => actions.receipt(edition)),
+  ));
   return panel;
 }

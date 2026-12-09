@@ -1,0 +1,125 @@
+{
+  "tool": "artifact-origin/verify-package@1",
+  "generatedAt": "2026-12-09T22:58:04+00:00",
+  "contractCaps": {
+    "venue": 1,
+    "visitor": 3
+  },
+  "rosterUsed": false,
+  "packages": [
+    {
+      "package": "/workspace/reports/winter-map-guide.zip",
+      "packageSha256": "c6847fb17b9ee05fcc4118a019bee238b94d9abe0bcfa19e60c2207048d96fd6",
+      "packageBytes": 3394,
+      "ok": true,
+      "release": "winter",
+      "receiptFormat": "origin/package@1",
+      "physical": {
+        "outputFiles": 4,
+        "outputBytes": 868,
+        "verified": true,
+        "errors": []
+      },
+      "account": {
+        "teams": [
+          {
+            "owner": "venue",
+            "pieces": 2,
+            "bytes": 477,
+            "files": [
+              "exhibit/map.mjs",
+              "exhibit/palette.mjs"
+            ]
+          },
+          {
+            "owner": "visitor",
+            "pieces": 2,
+            "bytes": 391,
+            "files": [
+              "exhibit/guide.mjs",
+              "exhibit/labels.mjs"
+            ]
+          }
+        ],
+        "usage": {
+          "venue": 2,
+          "visitor": 2
+        },
+        "chargePairs": 4,
+        "distinctFiles": 4,
+        "jointFiles": []
+      },
+      "creditBasis": {
+        "venue": {
+          "memberFiles": [
+            "exhibit/map.mjs",
+            "exhibit/palette.mjs"
+          ],
+          "sourceFiles": [
+            "exhibit/map.mjs",
+            "exhibit/palette.mjs"
+          ]
+        },
+        "visitor": {
+          "memberFiles": [
+            "exhibit/guide.mjs",
+            "exhibit/labels.mjs"
+          ],
+          "sourceFiles": [
+            "exhibit/guide.mjs",
+            "exhibit/labels.mjs"
+          ]
+        }
+      },
+      "crossCheck": {
+        "agree": true,
+        "differences": [],
+        "memberBasis": {
+          "venue": 2,
+          "visitor": 2
+        },
+        "creditBasis": {
+          "venue": 2,
+          "visitor": 2
+        }
+      },
+      "contract": {
+        "teamCapacity": {
+          "venue": 1,
+          "visitor": 3
+        },
+        "teams": [
+          {
+            "owner": "venue",
+            "pieces": 2,
+            "limit": 1,
+            "remaining": -1,
+            "over": true
+          },
+          {
+            "owner": "visitor",
+            "pieces": 2,
+            "limit": 3,
+            "remaining": 1,
+            "over": false
+          }
+        ]
+      },
+      "misassigned": [],
+      "findings": [
+        {
+          "code": "team-capacity",
+          "subject": "venue",
+          "detail": "实际出件 2 件超过上限 1 件"
+        }
+      ],
+      "clean": false
+    }
+  ],
+  "summary": {
+    "packages": 1,
+    "clean": 0,
+    "findings": 1,
+    "misassigned": 0
+  }
+}

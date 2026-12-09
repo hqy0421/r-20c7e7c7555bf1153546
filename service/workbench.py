@@ -18,6 +18,7 @@ from release.compare import compare_receipts
 from release.contracts import Contracts, Pick
 from release.footprint import EditionFootprint
 from release.planning import Planner
+from release.teams import reconcile_bases, team_occupancy
 
 
 class Workbench:
@@ -144,6 +145,19 @@ class Workbench:
         self.contracts.get(release)
         receipt = self.editions.receipt(release, edition)
         return EditionFootprint(receipt).record()
+
+    def occupancy(self, release, edition):
+        contract = self.contracts.get(release)
+        receipt = self.editions.receipt(release, edition)
+        account = team_occupancy(receipt["members"], contract.team_capacity)
+        return {
+            "release": release,
+            "edition": edition,
+            "contract": contract.record(),
+            **account,
+            "teamOccupancy": account,
+            "crossCheck": reconcile_bases(receipt["members"]),
+        }
 
     def reconcile(self, release, edition):
         self.contracts.get(release)

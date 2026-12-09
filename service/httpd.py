@@ -25,6 +25,7 @@ ASSETS = {
     "/source-detail.js": ("source-detail.js", "text/javascript; charset=utf-8"),
     "/archive-audit.js": ("archive-audit.js", "text/javascript; charset=utf-8"),
     "/footprint.js": ("footprint.js", "text/javascript; charset=utf-8"),
+    "/teams.js": ("teams.js", "text/javascript; charset=utf-8"),
     "/reconcile.js": ("reconcile.js", "text/javascript; charset=utf-8"),
 }
 

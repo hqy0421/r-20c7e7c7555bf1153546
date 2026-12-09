@@ -6,6 +6,7 @@ from intake.catalog import Bundle
 from intake.fields import canonical, sha256
 from lineage.origin import Credit, Finding, trace_entry
 from release.contracts import Contract, Pick
+from release.teams import team_occupancy
 
 
 @dataclass
@@ -42,6 +43,13 @@ class Plan:
     def size(self):
         return sum(member.size for member in self.members.values())
 
+    def team_account(self):
+        """Per-responsible-group piece account under this contract's caps."""
+        return team_occupancy(
+            [member.record() for member in self.members.values()],
+            self.contract.team_capacity,
+        )
+
     def require_clear(self):
         if self.findings:
             raise PlanRejected(self)
@@ -69,12 +77,18 @@ class Plan:
         return sha256(canonical(value))
 
     def record(self):
+        account = self.team_account()
         return {
             **self.content(),
             "stamp": self.stamp,
             "ready": not self.findings,
             "capacity": self.contract.capacity,
             "remaining": self.contract.capacity - self.size,
+            "teamCapacity": dict(self.contract.team_capacity),
+            "teamLimits": dict(self.contract.team_capacity),
+            "teamUsage": account,
+            "teamOccupancy": account,
+            "teamCounts": dict(account["usage"]),
             "findings": [finding.record() for finding in sorted(self.findings)],
         }
 
@@ -132,4 +146,8 @@ class Planner:
             self.collect(plan, pick)
         if plan.size > self.contract.capacity:
             plan.findings.add(Finding("capacity", self.contract.release, str(plan.size)))
+        for breach in plan.team_account()["breaches"]:
+            plan.findings.add(
+                Finding(breach["code"], breach["subject"], breach["detail"])
+            )
         return plan

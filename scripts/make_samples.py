@@ -105,9 +105,11 @@ def main():
         builds=[{"id": key, "directory": key, "caption": caption} for key, caption in listings],
         releases=[
             {"id": "winter", "title": "冬季展馆", "owners": ["venue", "visitor"],
-             "capacity": 1700, "sequence": 1},
+             "capacity": 1700,
+             "teamCapacity": {"venue": 3, "visitor": 3}, "sequence": 1},
             {"id": "spring", "title": "春季展馆", "owners": ["venue", "visitor"],
-             "capacity": 1000, "sequence": 2},
+             "capacity": 1000,
+             "teamCapacity": {"venue": 2, "visitor": 2}, "sequence": 2},
         ],
     ))
 

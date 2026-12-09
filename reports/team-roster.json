@@ -1,0 +1,13 @@
+{
+  "format": "origin/team-roster@1",
+  "teams": {
+    "venue": [
+      "exhibit/map.mjs",
+      "exhibit/palette.mjs"
+    ],
+    "visitor": [
+      "exhibit/guide.mjs",
+      "exhibit/labels.mjs"
+    ]
+  }
+}

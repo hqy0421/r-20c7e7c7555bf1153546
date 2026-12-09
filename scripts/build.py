@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PARTS = ("intake", "lineage", "release", "ledger", "service", "web", "samples")
+PARTS = ("intake", "lineage", "release", "ledger", "service", "web", "samples", "scripts")
 
 
 def check(file):

@@ -9,6 +9,7 @@
   "scripts": {
     "build": "py -3.12 -B scripts/build.py",
     "test": "py -3.12 -B -m unittest discover -s tests -v && node tests/browser.mjs",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "verify-package": "py -3.12 -B scripts/verify_package.py"
   }
 }

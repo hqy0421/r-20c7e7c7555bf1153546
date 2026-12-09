@@ -122,6 +122,7 @@ const reasons = {
   "source-release": "源文件属于其他发布",
   "owner-outside-contract": "责任方未列入发布合同",
   "capacity": "超过发布容量",
+  "team-capacity": "责任组出件超限",
   "output-collision": "两个生产者占用同一输出路径",
   "empty-selection": "尚未选择入口",
   "unknown-entry": "构建缺少指定入口",

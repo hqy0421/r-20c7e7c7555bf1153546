@@ -1,0 +1,10 @@
+{
+  "format": "origin/team-contract@1",
+  "release": "winter",
+  "title": "冬季展馆 · 收紧后的每组出件上限（演示）",
+  "capacity": 1700,
+  "teamCapacity": {
+    "venue": 1,
+    "visitor": 3
+  }
+}

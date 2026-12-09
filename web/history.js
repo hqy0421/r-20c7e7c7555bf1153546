@@ -82,6 +82,7 @@ export function renderReceipt(edition, receipt, actions) {
     "row",
     button("核对留档一致性", () => actions.audit(edition)),
     button("查看入口占用", () => actions.footprint(edition)),
+    button("查看团队占用账", () => actions.occupancy(edition), "primary"),
     button("复查现场来源", () => actions.reconcile(edition)),
   ));
   for (const member of receipt.members) {

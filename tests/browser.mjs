@@ -9,6 +9,12 @@ import { setTimeout as delay } from "node:timers/promises";
 const tree = fileURLToPath(new URL("../", import.meta.url));
 const search = [
   process.env.ORIGIN_CHROME,
+  "/usr/local/bin/solocoder-chromium",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
+  "/usr/bin/google-chrome",
+  "/usr/bin/google-chrome-stable",
+  "/opt/google/chrome/chrome",
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
 ].filter(Boolean);
@@ -20,9 +26,29 @@ for (const item of search) {
   }
 }
 assert.ok(binary, "A local Chrome or Edge installation is required");
-const python = execFileSync("py", ["-3.12", "-B", "-c", "import sys; print(sys.executable)"], {
-  encoding: "utf8",
-}).trim();
+
+function resolvePython() {
+  const attempts = [
+    ["py", ["-3.12"]],
+    [process.env.ORIGIN_PYTHON || "python3.12", []],
+    ["python3", []],
+  ];
+  let lastError;
+  for (const [command, prefix] of attempts) {
+    try {
+      const executable = execFileSync(
+        command,
+        [...prefix, "-B", "-c", "import sys; print(sys.executable)"],
+        {encoding: "utf8", timeout: 15000},
+      ).trim();
+      if (executable) return executable;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw new Error("Python 3.12 interpreter is required: " + (lastError?.message ?? "not found"));
+}
+const python = resolvePython();
 await mkdir(path.join(tree, ".local"), {recursive: true});
 const scratch = await mkdtemp(path.join(tree, ".local", "browser-"));
 const runRoot = process.env.ORIGIN_STAGE ? path.resolve(process.env.ORIGIN_STAGE) : tree;
@@ -181,10 +207,14 @@ try {
   await click('input[data-pick="winter-main:guide"]');
   await click("#save");
   await seen("Second package ready", 'document.querySelector("#verdict")?.textContent === "可以合入" && !document.querySelector("#seal").disabled && !document.querySelector(".shell").inert');
+  await seen("Team quota panel shows per-group pieces", 'document.querySelector("#verdict")?.closest("section")?.innerText.includes("责任组实际出件与合同上限") && document.querySelector("#verdict")?.closest("section")?.innerText.includes("venue")');
   await click("#seal");
   await seen("Second edition visible", 'document.querySelector("#history-detail")?.innerText.includes("版次 2")');
   await clickLabel("查看入口占用");
   await seen("Shared footprint from sealed bytes", 'document.querySelector("#history-detail")?.innerText.includes("共同消费入口")');
+  await clickLabel("查看团队占用账");
+  await seen("Team occupancy ledger rendered", 'document.querySelector("#history-detail")?.innerText.includes("责任组出件占用账") && document.querySelector("#history-detail")?.innerText.includes("实收文件账与来源凭证账一致") && document.querySelector("#history-detail")?.innerText.includes("团队×文件计费份次")');
+  await seen("Team occupancy counts venue and visitor", '(() => { const text = document.querySelector("#history-detail")?.innerText || ""; return text.includes("venue") && text.includes("visitor") && text.includes("exhibit/labels.mjs"); })()');
   await clickLabel("查看差异");
   await seen("Shared output compared", 'document.querySelector("#history-detail")?.innerText.includes("消费入口变化")');
   const timing = await evaluate(`

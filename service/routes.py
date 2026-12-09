@@ -96,6 +96,11 @@ class Router:
             return Response.json(desk.audit_edition(query.name("release"), query.edition("edition")))
         if path == "/api/footprint":
             return Response.json(desk.footprint(query.name("release"), query.edition("edition")))
+        if path in (
+            "/api/occupancy", "/api/team-usage", "/api/team-occupancy",
+            "/api/team-capacity", "/api/team-accounts",
+        ):
+            return Response.json(desk.occupancy(query.name("release"), query.edition("edition")))
         if path == "/api/reconcile":
             return Response.json(desk.reconcile(query.name("release"), query.edition("edition")))
         if path == "/api/usage":

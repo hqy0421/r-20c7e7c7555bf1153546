@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from intake.fields import (
     DocumentError, canonical, count, identifier, label, mapping, sha256,
     unique, unique_names,
 )
 from lineage.origin import Credit, Finding
+from release.teams import read_team_capacity
 
 
 @dataclass(frozen=True, order=True)
@@ -37,6 +38,7 @@ class Contract:
     owners: frozenset[str]
     capacity: int
     sequence: int
+    team_capacity: dict[str, int] = field(default_factory=dict)
 
     @classmethod
     def read(cls, value, location):
@@ -47,6 +49,7 @@ class Contract:
             owners=frozenset(unique_names(row, "owners", location)),
             capacity=count(row.get("capacity"), location),
             sequence=count(row.get("sequence"), location),
+            team_capacity=read_team_capacity(row, location),
         )
 
     def check_credit(self, credit: Credit) -> set[Finding]:
@@ -57,6 +60,15 @@ class Contract:
             issues.add(Finding("source-release", credit.path, credit.release))
         return issues
 
+    @property
+    def teamCapacity(self) -> dict[str, int]:
+        """Camel-case view of the per-team piece caps."""
+        return dict(self.team_capacity)
+
+    @property
+    def teamLimits(self) -> dict[str, int]:
+        return dict(self.team_capacity)
+
     def record(self):
         return {
             "release": self.release,
@@ -64,6 +76,8 @@ class Contract:
             "owners": sorted(self.owners),
             "capacity": self.capacity,
             "sequence": self.sequence,
+            "teamCapacity": dict(sorted(self.team_capacity.items())),
+            "teamLimits": dict(sorted(self.team_capacity.items())),
         }
 
     @property

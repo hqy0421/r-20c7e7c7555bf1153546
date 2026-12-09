@@ -1,0 +1,113 @@
+{
+  "tool": "artifact-origin/verify-package@1",
+  "generatedAt": "2026-12-09T22:58:04+00:00",
+  "contractCaps": null,
+  "rosterUsed": true,
+  "packages": [
+    {
+      "package": "/workspace/reports/winter-map-guide-misassigned.zip",
+      "packageSha256": "0f8c2f15215142766b4cabb072006b410cb03661ca912b42c91bf4d93b9c3e9f",
+      "packageBytes": 3393,
+      "ok": true,
+      "release": "winter",
+      "receiptFormat": "origin/package@1",
+      "physical": {
+        "outputFiles": 4,
+        "outputBytes": 868,
+        "verified": true,
+        "errors": []
+      },
+      "account": {
+        "teams": [
+          {
+            "owner": "venue",
+            "pieces": 3,
+            "bytes": 626,
+            "files": [
+              "exhibit/labels.mjs",
+              "exhibit/map.mjs",
+              "exhibit/palette.mjs"
+            ]
+          },
+          {
+            "owner": "visitor",
+            "pieces": 1,
+            "bytes": 242,
+            "files": [
+              "exhibit/guide.mjs"
+            ]
+          }
+        ],
+        "usage": {
+          "venue": 3,
+          "visitor": 1
+        },
+        "chargePairs": 4,
+        "distinctFiles": 4,
+        "jointFiles": []
+      },
+      "creditBasis": {
+        "venue": {
+          "memberFiles": [
+            "exhibit/labels.mjs",
+            "exhibit/map.mjs",
+            "exhibit/palette.mjs"
+          ],
+          "sourceFiles": [
+            "exhibit/labels.mjs",
+            "exhibit/map.mjs",
+            "exhibit/palette.mjs"
+          ]
+        },
+        "visitor": {
+          "memberFiles": [
+            "exhibit/guide.mjs"
+          ],
+          "sourceFiles": [
+            "exhibit/guide.mjs"
+          ]
+        }
+      },
+      "crossCheck": {
+        "agree": true,
+        "differences": [],
+        "memberBasis": {
+          "venue": 3,
+          "visitor": 1
+        },
+        "creditBasis": {
+          "venue": 3,
+          "visitor": 1
+        }
+      },
+      "contract": null,
+      "misassigned": [
+        {
+          "path": "exhibit/labels.mjs",
+          "actualOwners": [
+            "venue"
+          ],
+          "expectedOwners": [
+            "visitor"
+          ],
+          "reason": "roster-mismatch",
+          "detail": "应归 visitor，回执记为 venue"
+        }
+      ],
+      "findings": [
+        {
+          "code": "misassigned-team",
+          "subject": "exhibit/labels.mjs",
+          "detail": "应归 visitor，回执记为 venue"
+        }
+      ],
+      "clean": false
+    }
+  ],
+  "summary": {
+    "packages": 1,
+    "clean": 0,
+    "findings": 1,
+    "misassigned": 1
+  }
+}
